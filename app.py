@@ -189,10 +189,8 @@ with gr.Blocks(title="LLM Reasoning Arena") as demo:
         compare_btn = gr.Button(COMPARE_LABEL, variant="primary")
         with gr.Row():
             with gr.Column():
-                gr.Markdown(f"### {GEMINI}")
                 gemini_out = gr.Markdown()
             with gr.Column():
-                gr.Markdown(f"### {GROQ}")
                 groq_out = gr.Markdown()
         input_mode_2.change(
             toggle_input_mode,
