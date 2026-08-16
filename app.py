@@ -9,6 +9,8 @@ from puzzles import PUZZLES, resolve_puzzle
 
 puzzle_choices = [(p["title"], p["id"]) for p in PUZZLES]
 CUSTOM_QUESTION = "Custom question"
+MODEL_CHOICES = [GEMINI, GROQ]
+COMPARE_LABEL = f"Compare {GEMINI} vs {GROQ}"
 
 
 def toggle_input_mode(mode):
@@ -61,7 +63,7 @@ def compare_with_loading(input_mode, puzzle_id, custom_question):
         puzzle = resolve_puzzle(input_mode == CUSTOM_QUESTION, puzzle_id, custom_question)
     except ValueError as error:
         yield (
-            gr.update(value="Compare Gemini vs Groq", interactive=True),
+            gr.update(value=COMPARE_LABEL, interactive=True),
             f"**Error:** {error}",
             f"**Error:** {error}",
         )
@@ -121,7 +123,7 @@ def compare_with_loading(input_mode, puzzle_id, custom_question):
         )
 
     yield (
-        gr.update(value="Compare Gemini vs Groq", interactive=True),
+        gr.update(value=COMPARE_LABEL, interactive=True),
         format_result(GEMINI, gemini_answer[0], puzzle),
         format_result(GROQ, groq_answer[0], puzzle),
     )
@@ -148,9 +150,9 @@ with gr.Blocks(title="LLM Reasoning Arena") as demo:
             visible=False,
         )
         model_dropdown = gr.Dropdown(
-            choices=["Gemini", "Groq"],
+            choices=MODEL_CHOICES,
             label="Select model",
-            value="Gemini",
+            value=GEMINI,
         )
         run_btn = gr.Button("Run Arena", variant="primary")
         output = gr.Markdown()
@@ -184,13 +186,13 @@ with gr.Blocks(title="LLM Reasoning Arena") as demo:
             lines=3,
             visible=False,
         )
-        compare_btn = gr.Button("Compare Gemini vs Groq", variant="primary")
+        compare_btn = gr.Button(COMPARE_LABEL, variant="primary")
         with gr.Row():
             with gr.Column():
-                gr.Markdown("### Gemini")
+                gr.Markdown(f"### {GEMINI}")
                 gemini_out = gr.Markdown()
             with gr.Column():
-                gr.Markdown("### Groq")
+                gr.Markdown(f"### {GROQ}")
                 groq_out = gr.Markdown()
         input_mode_2.change(
             toggle_input_mode,
